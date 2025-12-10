@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Review Sentiment Analysis{% endblock %}
+
+{% block content %}
+
+<div class="container analyze-section">
+    <h1 class="hero-text">🍽 Restaurant Review Sentiment Analysis</h1>
+    <p class="subtitle">Enter a customer review to predict sentiment</p>
+
+   <form action="{{ url_for('predict') }}" method="POST">
+    <textarea name="review_text" placeholder="Write your restaurant review here..." required>{{ review_text or "" }}</textarea>
+    <button class="btn-primary" type="submit">Analyze</button>
+</form>
+
+
+    {% if result is not none %}
+    <div class="result-card">
+        <h2>Prediction Result:</h2>
+
+        {% if result == 1 %}
+            <p class="positive">👍 Positive Review (The customer liked the experience)</p>
+        {% else %}
+            <p class="negative">👎 Negative Review (The customer did not like the experience)</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

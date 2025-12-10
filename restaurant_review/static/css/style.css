@@ -1,0 +1,51 @@
+:root{
+  --bg:#fff8f2;
+  --accent:#d35400; /* warm orange */
+  --accent-2:#f6b27b;
+  --dark:#2d2d2d;
+  --muted:#666;
+}
+
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, Arial, sans-serif; margin:0; background:var(--bg); color:var(--dark); line-height:1.5}
+.container{max-width:1100px; margin:0 auto; padding:28px}
+
+/* header */
+.site-header{background:#fff; border-bottom:1px solid #f0e6e0; position:sticky; top:0; z-index:50}
+.header-inner{display:flex; align-items:center; justify-content:space-between; gap:20px}
+.logo{font-weight:700; color:var(--accent); text-decoration:none; font-size:22px}
+.nav a{margin:0 10px; color:var(--dark); text-decoration:none}
+.btn-reserve{background:var(--accent); color:white; padding:8px 12px; border-radius:6px; text-decoration:none}
+
+/* hero */
+.hero{padding:48px 0; display:flex; align-items:center}
+.hero-inner{display:flex; gap:36px; align-items:center}
+.hero-text h1{font-size:38px; margin:0 0 10px}
+.hero-image img{width:360px; border-radius:10px; object-fit:cover}
+
+/* features */
+.features{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:30px}
+.card{background:white; padding:18px; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,0.05); text-align:center}
+
+/* analyze */
+.analyze-section textarea{width:100%; min-height:160px; padding:12px; border-radius:8px; border:1px solid #e6ded6}
+.row{display:flex; gap:12px; margin-top:8px}
+.btn-primary{background:var(--accent); color:#fff; padding:10px 16px; border:none; border-radius:8px; cursor:pointer}
+.btn-secondary{background:#fff; border:1px solid #ddd; padding:10px 16px; border-radius:8px; cursor:pointer}
+.result-card{background:#fff; padding:16px; margin-top:18px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.05)}
+.hidden{display:none}
+
+/* menu/gallery */
+.menu-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.dish img{width:100%; height:180px; object-fit:cover; border-radius:8px}
+
+/* responsive */
+@media(max-width:900px){
+  .hero-inner{flex-direction:column}
+  .features{grid-template-columns:1fr}
+  .menu-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .menu-grid{grid-template-columns:1fr}
+  .nav{display:none}
+}
